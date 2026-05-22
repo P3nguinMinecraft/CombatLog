@@ -6,12 +6,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.network.chat.Style;
 import net.minecraft.ChatFormatting;
-//? if >=1.19 {
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Component;
-//?} else {
-/*import net.minecraft.network.chat.TextComponent;
-*///?}
 
 
 public class CombatTicks {
@@ -34,8 +30,8 @@ public class CombatTicks {
                     //?} else {
                     /*TextComponent inCombat = new TextComponent(message);
                     *///?}
-                    player.displayClientMessage(inCombat
-                            .withStyle(Style.EMPTY.withColor(ChatFormatting.RED)), true);
+                    player.sendOverlayMessage(inCombat
+                            .withStyle(Style.EMPTY.withColor(ChatFormatting.RED)));
                 }
             } else {
                 TagData.endCombat(data);
@@ -46,8 +42,8 @@ public class CombatTicks {
                     /*TextComponent outCombat = new TextComponent(CombatConfig.Config.outCombat);
                     *///?}
 
-                    player.displayClientMessage(outCombat
-                            .withStyle(Style.EMPTY.withColor(ChatFormatting.GREEN)), true);
+                    player.sendOverlayMessage(outCombat
+                            .withStyle(Style.EMPTY.withColor(ChatFormatting.GREEN)));
                 }
             }
         }
